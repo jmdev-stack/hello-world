@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yaaay ❤️</title>
+
+<!-- Favicon -->
+ <link rel="icon" href="../assets/heart.png">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: url("bg.jpg") center/cover no-repeat;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+}
+
+/* celebratory text */
+h1 {
+    position: relative;
+    z-index: 2;
+    font-family: 'Great Vibes', cursive;
+    font-size: 100px;
+    color: #fff;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    animation: pop 1s infinite alternate;
+}
+
+@keyframes pop {
+    from { transform: scale(1); }
+    to { transform: scale(1.15); }
+}
+
+/* confetti */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-100vh) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(720deg); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>I love you Babyyy! 🎉💖</h1>
+
+
+<audio id="music" loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ===== MUSIC CONTINUITY ===== */
+const music = document.getElementById("music");
+const savedTime = localStorage.getItem("musicTime");
+if (savedTime) {
+    music.currentTime = parseFloat(savedTime);
+    music.play().catch(()=>{}); // attempt autoplay
+}
+
+/* fade-in if first click */
+let faded = false;
+function fadeInPlay() {
+    if(faded) return;
+    music.volume = 0;
+    music.play();
+    let vol = 0;
+    const fade = setInterval(() => {
+        if (vol < 1) { vol += 0.05; music.volume = vol; }
+        else clearInterval(fade);
+    }, 120);
+    faded = true;
+}
+window.addEventListener("click", fadeInPlay, { once: true });
+
+/* constantly save time */
+setInterval(() => {
+    localStorage.setItem("musicTime", music.currentTime);
+}, 500);
+
+/* ===== CONFETTI ===== */
+const colors = ["#ff69b4","#ffd700","#ffffff","#ff4e50","#00e5ff"];
+for(let i=0;i<180;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(c);
+}
+</script>
+
+</body>
+</html>
